@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNN Digit Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+        #preview {
+            margin-top: 20px;
+            max-width: 200px;
+            border: 1px solid #ccc;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.4em;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Digit Recognition</h1>
+
+    <input type="file" id="fileInput" accept="image/*">
+    <br><br>
+
+    <button onclick="sendImage()">Predict</button>
+
+    <div>
+        <img id="preview" src="" alt="Image preview" style="display:none;">
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        // Display preview of uploaded image
+        document.getElementById("fileInput").addEventListener("change", function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                const img = document.getElementById("preview");
+                img.src = url;
+                img.style.display = "block";
+            }
+        });
+
+        // Send image to /predict
+        async function sendImage() {
+            const fileInput = document.getElementById("fileInput");
+            const resultDiv = document.getElementById("result");
+
+            if (!fileInput.files.length) {
+                resultDiv.innerHTML = "Please select an image.";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]); // must match FastAPI parameter "file"
+
+            resultDiv.innerHTML = "Predicting...";
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+                resultDiv.innerHTML = `<strong>Prediction:</strong> ${data.prediction}`;
+            } catch (err) {
+                resultDiv.innerHTML = "Error: Could not connect to server.";
+                console.error(err);
+            }
+        }
+    </script>
+
+</body>
+</html>
+
