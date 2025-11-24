@@ -2,7 +2,6 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset, DataLoader
 from torch import nn, optim
-from torchvision import transforms
 
 
 class MNISTDataset(Dataset):
@@ -26,9 +25,8 @@ class MNISTDataset(Dataset):
         label = torch.tensor(label, dtype=torch.long)
         return image, label
 
+
 # Define CNN model
-
-
 class CNN(nn.Module):
     def __init__(self):
         super(CNN, self).__init__()
@@ -46,9 +44,6 @@ class CNN(nn.Module):
         x = self.fc2(x)
         return x
 
-# Custom Dataset class
-# Main execution
-
 
 def main():
     # Initialize device
@@ -56,7 +51,6 @@ def main():
     print(f"Using device: {device}")
 
     # Load dataset
-    # Replace with your CSV file path
     dataset = MNISTDataset('data/mnist_train.csv')
     dataloader = DataLoader(dataset, batch_size=64, shuffle=True)
 

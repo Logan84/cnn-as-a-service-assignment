@@ -27,10 +27,9 @@ class CNN(nn.Module):
 
 app = FastAPI()
 
-# Load model (assumes model is in the project root as model.pth)
 model = CNN()
 model.load_state_dict(torch.load("model_state.pth", map_location="cpu"))
-model.eval()  # Define preprocessing
+model.eval()
 
 transform = transforms.Compose([
     transforms.ToTensor()
